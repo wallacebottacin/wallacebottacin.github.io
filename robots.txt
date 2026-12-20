@@ -1,0 +1,10 @@
+# Portfólio de soluções tecnológicas · Prof. Dr. Wallace Entringer Bottacin
+# Conteúdo público; indexação e uso por buscadores e assistentes de IA permitidos.
+User-agent: *
+Allow: /
+
+Sitemap: https://wallacebottacin.github.io/sitemap.xml
+Sitemap: https://wallacebottacin.github.io/dcn-farmacia/sitemap.xml
+Sitemap: https://wallacebottacin.github.io/sos344/sitemap.xml
+Sitemap: https://wallacebottacin.github.io/gerador-de-pacientes/sitemap.xml
+Sitemap: https://wallacebottacin.github.io/tente-algo-novo/sitemap.xml
