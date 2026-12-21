@@ -11,14 +11,14 @@ ATUALIZADO = '20 de dezembro de 2026'
 GH = 'https://github.com/wallacebottacin/'
 
 P = {
-    'dcn': dict(nome='DCN Farmácia', repo='dcn-farmacia', versao='1.1.0', doi='10.5281/zenodo.25452062', inpi=None,
+    'dcn': dict(eventos='quantos projetos pedagógicos são exportados (CSV, JSON ou planilha)', nome='DCN Farmácia', repo='dcn-farmacia', versao='1.1.1', doi='10.5281/zenodo.25452062', inpi=None,
                 autores='Prof. Dr. Wallace Entringer Bottacin', citar='#citar', cor='#2a7264', fundo='#f5f4f2',
                 finalidade='apoiar núcleos docentes estruturantes (NDE) na adequação de projetos pedagógicos de cursos de Farmácia à Resolução CNE/CES nº 6/2017',
                 local='o projeto pedagógico em edição, as preferências e o progresso das etapas',
                 fonte='a Resolução CNE/CES nº 6/2017, as normas do MEC e as regras da sua instituição',
                 extra_priv=['Não digite dados pessoais de estudantes ou de servidores no aplicativo. Os arquivos que você exporta ficam sob a sua guarda.'],
                 extra_termos=['O DCN Farmácia não tem vínculo oficial com o Ministério da Educação, o Conselho Nacional de Educação ou o Conselho Federal de Farmácia. O projeto pedagógico é responsabilidade do NDE e da instituição que o aprova.']),
-    'sos': dict(nome='SOS344', repo='sos344', versao='2.1.0', doi='10.5281/zenodo.25461652', inpi='BR512023000029-9',
+    'sos': dict(eventos='quantas consultas de produto e quantas missões de dispensação e treinos são concluídos', nome='SOS344', repo='sos344', versao='2.1.1', doi='10.5281/zenodo.25461652', inpi='BR512023000029-9',
                 autores='Prof. Dr. Wallace Entringer Bottacin, Wadham Entringer Bottacin, Profa. Dra. Thaís Teles de Souza e Profa. Dra. Walleri Christini Torelli Reis',
                 citar='#sobre', cor='#ea4335', fundo='#f7f7f7',
                 finalidade='apoiar o ensino e a consulta sobre medicamentos sujeitos a controle especial da Portaria SVS/MS nº 344/1998',
@@ -26,7 +26,7 @@ P = {
                 fonte='a Portaria SVS/MS nº 344/1998 e suas atualizações publicadas pela Anvisa no Diário Oficial da União, além das RDC citadas em cada regra',
                 extra_priv=['A leitura do código de barras usa a câmera do aparelho apenas enquanto a janela de leitura está aberta. A imagem é processada no próprio aparelho e nenhuma foto ou vídeo é gravado ou enviado.'],
                 extra_termos=['As listas e as regras podem mudar a qualquer momento por ato da Anvisa. Antes de dispensar, confira a versão vigente da norma e a rotulagem do medicamento. Os casos do modo treino são fictícios.']),
-    'gp': dict(nome='Gerador de Pacientes', repo='gerador-de-pacientes', versao='3.2.1', doi='10.5281/zenodo.25461202', inpi='BR512022003359-3',
+    'gp': dict(eventos='quantas consultas simuladas e plantões de treino são concluídos e quantos casos são gerados ou impressos', nome='Gerador de Pacientes', repo='gerador-de-pacientes', versao='3.2.2', doi='10.5281/zenodo.25461202', inpi='BR512022003359-3',
                autores='Prof. Dr. Wallace Entringer Bottacin e Wadham Entringer Bottacin', citar='#citar', cor='#0f5c4c', fundo='#f3f0e8',
                finalidade='apoiar o ensino de semiologia, propedêutica e cuidado farmacêutico com casos clínicos fictícios',
                local='o progresso das consultas, os pontos, o nível e as conquistas',
@@ -34,7 +34,7 @@ P = {
                extra_priv=['Os pacientes são fictícios. Não digite dados de pacientes reais em nenhum campo do aplicativo.'],
                extra_termos=['Os casos são fictícios e foram montados para ensino. Qualquer semelhança com pessoas reais é coincidência. O gabarito de problemas da farmacoterapia é uma proposta didática: casos reais exigem avaliação individual e podem ter outras respostas corretas.',
                              'O conteúdo dos casos é distribuído sob a licença Creative Commons Atribuição 4.0 (CC BY 4.0).']),
-    'tan': dict(nome='Tente Algo Novo', repo='tente-algo-novo', versao='1.1.0', doi='10.5281/zenodo.25461041', inpi='BR512025001690-5',
+    'tan': dict(eventos='quantas atividades são sorteadas e marcadas como feitas', nome='Tente Algo Novo', repo='tente-algo-novo', versao='1.1.1', doi='10.5281/zenodo.25461041', inpi='BR512025001690-5',
                 autores='Prof. Dr. Wallace Entringer Bottacin, Wadham Entringer Bottacin, Profa. Dra. Walleri Christini Torelli Reis, Profa. Dra. Thaís Teles de Souza e Profa. Dra. Ana Carolina Melchiors',
                 citar='#sobre', cor='#6d5bd0', fundo='#faf7ff',
                 finalidade='sugerir atividades simples que favorecem a qualidade de vida, como apoio a tratamentos não farmacológicos em saúde mental',
@@ -152,17 +152,21 @@ main a{{color:{p["cor"]}}}
 def privacidade(k):
     p = P[k]
     s = [
-        ('Resumo', [f'O {p["nome"]} não pede cadastro, não usa cookies, não usa ferramentas de análise de audiência ou de publicidade e não carrega conteúdo de terceiros. Nenhum dado que você digita ou escolhe é enviado a servidores.']),
+        ('Resumo', [f'O {p["nome"]} não pede cadastro, não usa cookies e não tem publicidade. Nenhum dado que você digita ou escolhe é enviado a servidores. Para medir o alcance do projeto, contamos visitas e ações de forma agregada e anônima, como explicado abaixo.']),
         ('Quem é o responsável', [f'O {p["nome"]} é mantido pelo Prof. Dr. Wallace Entringer Bottacin, no Lab Coral (Laboratório de Saúde Digital e IA Aplicada à Clínica), Departamento de Ciências Farmacêuticas da Universidade Federal de Pernambuco. Contato: <a href="mailto:{EMAIL}">{EMAIL}</a>.']),
         ('O que fica guardado no seu aparelho', [f'Para funcionar, o aplicativo guarda no armazenamento local do navegador ({html.escape("localStorage")}) {p["local"]}. Essas informações ficam só no seu aparelho e nunca são transmitidas. Para apagá-las, limpe os dados de navegação deste site nas configurações do navegador.',
                                                 'Para funcionar sem internet, o aplicativo também guarda uma cópia dos próprios arquivos (páginas, estilos e dados públicos) no cache do navegador.'] + p['extra_priv']),
-        ('Hospedagem', ['O site é hospedado no GitHub Pages, serviço da GitHub, Inc. Como qualquer servidor da internet, a GitHub registra dados técnicos das visitas, como o endereço IP, para segurança e funcionamento do serviço. Esse tratamento segue a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Declaração de Privacidade da GitHub</a>. O Lab Coral não tem acesso a esses registros.']),
+        ('Estatísticas de uso, agregadas e anônimas', [f'Para mostrar o alcance e o impacto do {p["nome"]}, por exemplo em relatórios à universidade e a agências de fomento, usamos o <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, serviço de estatísticas de código aberto que não usa cookies.',
+            f'São contados: a página visitada, o site de origem (quando houver), o tipo de navegador e de sistema, o tamanho da tela e o país ou a região, além de {p["eventos"]}. O endereço IP é usado apenas em memória, por algumas horas, para não contar a mesma visita duas vezes, e não é gravado.',
+            'Não registramos o que você digita ou escolhe dentro do aplicativo, não identificamos pessoas e não cruzamos esses números com outras fontes. Os resultados são vistos só como totais (por dia, por página e por país). A base legal é o legítimo interesse do Lab Coral em avaliar e prestar contas do uso de um recurso educacional público (art. 7º, IX, da LGPD).',
+            'Se o seu navegador bloqueia esse tipo de contagem, nada é registrado e o aplicativo funciona normalmente.']),
+        ('Hospedagem', ['O site é hospedado no GitHub Pages, serviço da GitHub, Inc. Como qualquer servidor da internet, a GitHub registra dados técnicos das visitas, como o endereço IP, para segurança e funcionamento do serviço. Esse tratamento segue a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Declaração de Privacidade da GitHub</a>. O Lab Coral não tem acesso a esses registros, que são diferentes das estatísticas agregadas descritas acima.']),
         ('Links para outros sites', ['As páginas têm links para o GitHub, o Zenodo, o site do Lab Coral, a página pessoal do autor e fontes oficiais. Ao abri-los, vale a política de privacidade de cada site.']),
         ('Contato por e-mail', [f'Se você escrever para {EMAIL}, seu nome, seu endereço de e-mail e o conteúdo da mensagem serão usados somente para responder e, quando for o caso, para corrigir ou melhorar o aplicativo. Essas informações não são compartilhadas com terceiros.']),
-        ('Seus direitos', [f'A Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018) garante a você, entre outros, o direito de confirmar se há tratamento de dados, de acessá-los, de corrigi-los e de pedir a eliminação. Como o aplicativo não coleta dados pessoais, o único tratamento possível é o de mensagens enviadas por e-mail. Para exercer esses direitos, escreva para <a href="mailto:{EMAIL}">{EMAIL}</a>.']),
+        ('Seus direitos', [f'A Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018) garante a você, entre outros, o direito de confirmar se há tratamento de dados, de acessá-los, de corrigi-los e de pedir a eliminação. As estatísticas de uso não identificam pessoas; por isso, o único tratamento de dados pessoais feito pelo Lab Coral é o das mensagens enviadas por e-mail. Para exercer esses direitos, escreva para <a href="mailto:{EMAIL}">{EMAIL}</a>.']),
         ('Alterações nesta política', ['Esta política pode ser atualizada quando o aplicativo mudar. A data da última atualização aparece no início da página, e o histórico completo fica no repositório público do projeto.']),
     ]
-    return pagina(k, 'privacidade', 'Política de privacidade', f'Como o {p["nome"]} trata dados: sem cadastro, sem cookies, sem rastreamento; dados guardados só no seu aparelho.', s)
+    return pagina(k, 'privacidade', 'Política de privacidade', f'Como o {p["nome"]} trata dados: sem cadastro e sem cookies, com estatísticas de uso só agregadas e anônimas; seus dados ficam no seu aparelho.', s)
 
 
 def termos(k):
@@ -181,12 +185,20 @@ def termos(k):
     return pagina(k, 'termos', 'Termos de uso e isenção de responsabilidade', f'Condições de uso do {p["nome"]}: ferramenta educacional gratuita, sem garantia, que não substitui o julgamento profissional.', s)
 
 
+CONTAGEM = ('<!-- contagem:inicio --><script data-goatcounter="https://labcoral.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+            '<script>window.lcEvento=function(n,t){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:t||n,event:true})}catch(e){}};</script><!-- contagem:fim -->')
+
+def contagem(h):
+    if '<!-- contagem:inicio -->' in h:
+        return re.sub(r'<!-- contagem:inicio -->.*?<!-- contagem:fim -->', lambda m: CONTAGEM, h, flags=re.S)
+    return h.replace('</head>', CONTAGEM + '\n</head>', 1)
+
 def aplicar(pasta, k):
     os.makedirs(os.path.join(pasta, 'assets/css'), exist_ok=True)
     open(os.path.join(pasta, 'assets/css/rodape.css'), 'w', encoding='utf-8').write(CSS)
     for slug, f in (('privacidade', privacidade), ('termos', termos)):
         os.makedirs(os.path.join(pasta, slug), exist_ok=True)
-        open(os.path.join(pasta, slug, 'index.html'), 'w', encoding='utf-8').write(f(k))
+        open(os.path.join(pasta, slug, 'index.html'), 'w', encoding='utf-8').write(contagem(f(k)))
     for nome, raiz in (('index.html', ''), ('404.html', ''), ('guia/index.html', '../')):
         arq = os.path.join(pasta, nome)
         if not os.path.exists(arq):
@@ -194,7 +206,7 @@ def aplicar(pasta, k):
         h = open(arq, encoding='utf-8').read()
         if '<!-- rodape:inicio -->' in h:
             h = re.sub(r'<!-- rodape:inicio -->.*?<!-- rodape:fim -->', lambda m: rodape(k, raiz), h, flags=re.S)
-            open(arq, 'w', encoding='utf-8').write(h)
+        open(arq, 'w', encoding='utf-8').write(contagem(h))
 
 
 if __name__ == '__main__':
