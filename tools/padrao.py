@@ -11,14 +11,14 @@ ATUALIZADO = '21 de dezembro de 2026'
 GH = 'https://github.com/wallacebottacin/'
 
 P = {
-    'dcn': dict(eventos='quantos projetos pedagógicos são exportados (CSV, JSON ou planilha)', nome='DCN Farmácia', repo='dcn-farmacia', versao='1.2.1', doi='10.5281/zenodo.25452062', inpi=None,
+    'dcn': dict(eventos='quantos projetos pedagógicos são exportados (CSV, JSON ou planilha)', nome='DCN Farmácia', repo='dcn-farmacia', versao='1.2.2', doi='10.5281/zenodo.25452062', inpi=None,
                 autores='Prof. Dr. Wallace Entringer Bottacin', citar='#citar', cor='#2a7264', fundo='#f5f4f2',
                 finalidade='apoiar núcleos docentes estruturantes (NDE) na adequação de projetos pedagógicos de cursos de Farmácia à Resolução CNE/CES nº 6/2017',
                 local='o projeto pedagógico em edição, as preferências e o progresso das etapas',
                 fonte='a Resolução CNE/CES nº 6/2017, as normas do MEC e as regras da sua instituição',
                 extra_priv=['Não digite dados pessoais de estudantes ou de servidores no aplicativo. Os arquivos que você exporta ficam sob a sua guarda.'],
                 extra_termos=['O DCN Farmácia não tem vínculo oficial com o Ministério da Educação, o Conselho Nacional de Educação ou o Conselho Federal de Farmácia. O projeto pedagógico é responsabilidade do NDE e da instituição que o aprova.']),
-    'sos': dict(eventos='quantas consultas de produto e quantas missões de dispensação e treinos são concluídos', nome='SOS344', repo='sos344', versao='2.2.1', doi='10.5281/zenodo.25461652', inpi='BR512023000029-9',
+    'sos': dict(eventos='quantas consultas de produto e quantas missões de dispensação e treinos são concluídos', nome='SOS344', repo='sos344', versao='2.3.0', doi='10.5281/zenodo.25461652', inpi='BR512023000029-9',
                 autores='Prof. Dr. Wallace Entringer Bottacin, Wadham Entringer Bottacin, Profa. Dra. Thaís Teles de Souza e Profa. Dra. Walleri Christini Torelli Reis',
                 citar='#sobre', cor='#c5221f', fundo='#f7f7f7',
                 finalidade='apoiar o ensino e a consulta sobre medicamentos sujeitos a controle especial da Portaria SVS/MS nº 344/1998',
@@ -26,7 +26,7 @@ P = {
                 fonte='a Portaria SVS/MS nº 344/1998 e suas atualizações publicadas pela Anvisa no Diário Oficial da União, além das RDC citadas em cada regra',
                 extra_priv=['A leitura do código de barras usa a câmera do aparelho apenas enquanto a janela de leitura está aberta. A imagem é processada no próprio aparelho e nenhuma foto ou vídeo é gravado ou enviado.'],
                 extra_termos=['As listas e as regras podem mudar a qualquer momento por ato da Anvisa. Antes de dispensar, confira a versão vigente da norma e a rotulagem do medicamento. Os casos do modo treino são fictícios.']),
-    'gp': dict(eventos='quantas consultas simuladas e plantões de treino são concluídos e quantos casos são gerados ou impressos', nome='Gerador de Pacientes', repo='gerador-de-pacientes', versao='4.0.0', doi='10.5281/zenodo.25461202', inpi='BR512022003359-3',
+    'gp': dict(eventos='quantas consultas simuladas e plantões de treino são concluídos e quantos casos são gerados ou impressos', nome='Gerador de Pacientes', repo='gerador-de-pacientes', versao='4.0.1', doi='10.5281/zenodo.25461202', inpi='BR512022003359-3',
                autores='Prof. Dr. Wallace Entringer Bottacin e Wadham Entringer Bottacin', citar='#citar', cor='#0f5c4c', fundo='#f3f0e8',
                finalidade='apoiar o ensino de semiologia, propedêutica e cuidado farmacêutico com casos clínicos fictícios',
                local='o progresso das consultas, os pontos, o nível, as medalhas, as missões, os dias de estudo, o passaporte, o mapa de competências e o personagem que você montou',
@@ -34,7 +34,7 @@ P = {
                extra_priv=['Os pacientes são fictícios. Não digite dados de pacientes reais em nenhum campo do aplicativo.'],
                extra_termos=['Os casos são fictícios e foram montados para ensino. Qualquer semelhança com pessoas reais é coincidência. O gabarito de problemas da farmacoterapia é uma proposta didática: casos reais exigem avaliação individual e podem ter outras respostas corretas.',
                              'O conteúdo dos casos é distribuído sob a licença Creative Commons Atribuição 4.0 (CC BY 4.0).']),
-    'tan': dict(eventos='quantas atividades são sorteadas e marcadas como feitas', nome='Tente Algo Novo', repo='tente-algo-novo', versao='1.2.1', doi='10.5281/zenodo.25461041', inpi='BR512025001690-5',
+    'tan': dict(eventos='quantas atividades são sorteadas e marcadas como feitas', nome='Tente Algo Novo', repo='tente-algo-novo', versao='1.2.2', doi='10.5281/zenodo.25461041', inpi='BR512025001690-5',
                 autores='Prof. Dr. Wallace Entringer Bottacin, Wadham Entringer Bottacin, Profa. Dra. Walleri Christini Torelli Reis, Profa. Dra. Thaís Teles de Souza e Profa. Dra. Ana Carolina Melchiors',
                 citar='#sobre', cor='#6d5bd0', fundo='#faf7ff',
                 finalidade='sugerir atividades simples que favorecem a qualidade de vida, como apoio a tratamentos não farmacológicos em saúde mental',
@@ -47,6 +47,8 @@ P = {
 CSS = """/* Rodapé comum dos produtos do Lab Coral */
 .rp{background:var(--rp-fundo,#f6f6f6);color:#3d3d3d;border-top:1px solid rgba(0,0,0,.08);font:14px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;margin:0}
 .rp a{color:inherit;text-decoration:underline;text-decoration-color:rgba(0,0,0,.25);text-underline-offset:2px}
+/* área de toque de pelo menos 24 px, sem mexer no texto */
+.rp a{padding-block:4px}
 .rp a:hover{color:var(--rp-cor,#0f766e);text-decoration-color:currentColor}
 .rp-in{max-width:1080px;margin:0 auto;padding:30px clamp(16px,4vw,32px) 34px}
 .rp-marca{display:inline-grid;grid-template-columns:44px auto;column-gap:12px;align-items:center;text-decoration:none!important;color:inherit;margin-bottom:22px}
@@ -132,7 +134,8 @@ main{{max-width:760px;margin:0 auto;padding:28px 20px 10px}}
 h1{{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.2;margin:0 0 6px}}
 h2{{font-size:1.15rem;margin:30px 0 6px}}
 .data{{color:#666;font-size:.9rem;margin:0 0 20px}}
-main a{{color:{p["cor"]}}}
+main a{{color:{p["cor"]};padding-block:4px}}
+.topo a{{padding-block:4px}}
 </style>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","name":"{titulo} · {p["nome"]}","url":"{base}{slug}/","inLanguage":"pt-BR","dateModified":"2026-12-21","isPartOf":{{"@id":"{base}#app"}}}}</script>
 </head>
@@ -195,6 +198,7 @@ def contagem(h):
 
 def aplicar(pasta, k):
     os.makedirs(os.path.join(pasta, 'assets/css'), exist_ok=True)
+    open(os.path.join(pasta, 'tests/comum.py'), 'w', encoding='utf-8').write(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'teste_comum.py'), encoding='utf-8').read())
     open(os.path.join(pasta, 'assets/css/rodape.css'), 'w', encoding='utf-8').write(CSS)
     for slug, f in (('privacidade', privacidade), ('termos', termos)):
         os.makedirs(os.path.join(pasta, slug), exist_ok=True)

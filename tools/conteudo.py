@@ -11,13 +11,14 @@ D = json.loads((AQUI / 'extraido.json').read_text(encoding='utf-8'))
 PASTA = {'dcn': 'repo', 'sos': 'sos', 'gp': 'gp', 'tan': 'tan'}
 HOJE = '2026-12-21'
 HOJE_T = '21 de dezembro de 2026'
+TOTAL_GP = f"{D['gp']['total']:,}".replace(',', '.')  # contado pelo motor: só combinações que o sorteio aceita
 e = lambda t: html.escape(str(t), quote=False)
 AUTOR = '<a href="https://wallacebottacin.com.br/" target="_blank" rel="noopener author">Prof. Dr. Wallace Entringer Bottacin</a>, Departamento de Ciências Farmacêuticas, UFPE'
 
 CSS = """/* Páginas de leitura · geradas por tools/conteudo.py */
 .lt{margin:0;background:#fff;color:#24282c;font:17px/1.7 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 .lt *{box-sizing:border-box}
-.lt a{color:var(--c)}
+.lt a{color:var(--c);padding-block:4px}
 .lt-topo{border-bottom:3px solid var(--c);background:var(--f)}
 .lt-topo div{max-width:880px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .lt-topo a{font-weight:650;text-decoration:none}
@@ -60,7 +61,7 @@ def pagina(k, slug, titulo, desc, h1, resposta, corpo, perguntas=(), fontes=(), 
     mig = [(p['nome'], base)] + ([(pai[1], base + pai[0] + '/')] if pai else []) + [(h1, url)]
     ld = [{'@type': tipo, '@id': url + '#artigo', 'headline': h1[:110], 'description': desc, 'url': url, 'mainEntityOfPage': url, 'inLanguage': 'pt-BR',
            'datePublished': PUB.get((k, slug), HOJE), 'dateModified': HOJE, 'image': base + 'assets/img/og-image.png', 'isAccessibleForFree': True,
-           'author': {'@type': 'Person', '@id': 'https://labcoral.org/#wallace', 'name': 'Wallace Entringer Bottacin', 'url': 'https://wallacebottacin.com.br/'},
+           'author': {'@type': 'Person', '@id': 'https://wallacebottacin.com.br/#person', 'name': 'Wallace Entringer Bottacin', 'url': 'https://wallacebottacin.com.br/'},
            'publisher': {'@type': 'ResearchOrganization', '@id': 'https://labcoral.org/#org', 'name': 'Lab Coral, Universidade Federal de Pernambuco', 'url': 'https://labcoral.org/'},
            'isPartOf': {'@id': base + '#app'}, 'citation': [sem_tag(x) for x in fontes]},
           {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': a, 'item': b} for i, (a, b) in enumerate(mig)]}]
@@ -155,6 +156,7 @@ def sos():
     q = [('Receita azul e receita amarela são a mesma coisa?', 'Não. A amarela é a Notificação de Receita "A" (Listas A1, A2 e A3), com até 30 dias de tratamento. A azul é a Notificação de Receita "B" (Lista B1, até 60 dias) ou "B2" (anorexígenos, até 30 dias; sibutramina, até 60).'),
          ('Receita controlada vale em outro estado?', 'Sim. As notificações "A", "B", "B2", a de retinoides e a Receita de Controle Especial valem em todo o território nacional. A restrição da notificação "B" ao estado de emissão deixou de existir com a RDC nº 1.000/2025.'),
          ('Qual é a validade da receita de medicamento controlado?', 'Em regra, 30 dias a partir da emissão. A talidomida tem 20 dias. Lenalidomida e pomalidomida têm 20 dias, ou 7 dias contados do teste de gravidez para quem pode engravidar.'),
+         ('Ozempic, Wegovy e Mounjaro precisam de receita retida?', 'Sim. Os agonistas de GLP-1 (semaglutida, liraglutida, dulaglutida, tirzepatida e lixisenatida) não estão nas listas da Portaria 344/98, mas exigem receita em 2 vias, com retenção da 2ª via na farmácia e validade de 90 dias a partir da emissão. A regra está na RDC nº 471/2021, com a redação da RDC nº 973/2025, e na IN nº 360/2025. Antimicrobianos seguem a mesma lógica, com validade de 10 dias.'),
          ('Quantas caixas o paciente pode levar?', 'O limite é por tempo de tratamento, e não por número de caixas: 30 dias nas listas A e C2, 60 dias nas listas B1, C1 e C5, e até 6 meses para anticonvulsivantes e antiparkinsonianos da Lista C1. Para injetáveis, 5 ampolas. Acima disso, a prescrição precisa de justificativa.'),
          ('Fenobarbital é receita azul ou branca?', 'Branca. O fenobarbital está na Lista B1, mas o adendo da própria lista o sujeita à Receita de Controle Especial, em 2 vias.')]
     pagina('sos', 'receituarios', 'Tipos de receita de medicamento controlado', 'Qual receita cada lista da Portaria 344/98 exige: notificação A, B, B2, receita de controle especial, cor, validade, quantidade máxima e adendos.',
@@ -363,7 +365,7 @@ RES = {
          ('Onde e quando', 'No navegador do celular ou do computador, também sem internet depois da primeira visita. Listas pela RDC nº 1.036/2026; regras revisadas em 21/12/2026.'),
          ('Como funciona', 'Digite a substância ou a marca, ou leia o código de barras. O modo treino traz casos fictícios de dispensação.'),
          ('Quanto custa', 'Nada. É software livre (GPL-3.0), sem cadastro e sem publicidade.')],
- 'gp': [('O que é', 'Um simulador gratuito de consulta farmacêutica e um gerador de casos clínicos fictícios, com 2.231.820.864 combinações possíveis e gabarito proposto.'),
+ 'gp': [('O que é', f'Um simulador gratuito de consulta farmacêutica e um gerador de casos clínicos fictícios, com {TOTAL_GP} combinações possíveis e gabarito proposto.'),
         ('Por que usar', 'Para treinar raciocínio clínico com repetição e correção imediata, antes do contato com pacientes reais.'),
         ('Quem fez', 'Wallace Entringer Bottacin e Wadham Entringer Bottacin. Ficha de problemas da Profa. Thaís Teles de Souza (UFPB). Mantido no Lab Coral, UFPE.'),
         ('Para quem', 'Professores e estudantes de Farmácia, residentes e preceptores.'),
@@ -402,6 +404,9 @@ def resumo(k):
         anc = {'sos': '  <section id="sobre" class="sec">', 'gp': '  <section class="sec" id="perguntas"', 'dcn': '    <section class="lp-sec" id="perguntas"', 'tan': None}[k]
         if anc: assert h.count(anc) == 1, k; h = h.replace(anc, bloco + '\n' + anc)
         else: i = h.index('</section>', h.index('id="v-home"')); h = h[:i] + bloco + '\n' + h[i:]
+    if k == 'gp':  # total de combinações: um número só, o do motor
+        h = re.sub(r'(class="nComb">)[^<]*', lambda m: m.group(1) + TOTAL_GP, h)
+        h = re.sub(r'"[^"]*combinações de casos"', f'"{TOTAL_GP} combinações de casos"', h)
     if k == 'sos':  # tabela das listas em HTML, legível sem JavaScript
         L = D['sos']['listas']
         t = '<table class="tab"><thead><tr><th>Lista</th><th>Conteúdo</th><th>Receituário</th><th>Substâncias</th></tr></thead><tbody>' + ''.join(f'<tr><td><span class="chip l-{l[0]}">{l}</span></td><td>{e(x["nome"])}</td><td>{e(x["tipo"])}</td><td class="num">{x["n"]}</td></tr>' for l, x in L.items()) + '</tbody></table>'

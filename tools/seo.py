@@ -54,8 +54,16 @@ if 'hreflang' not in h:
 
 # JSON-LD: registro no INPI, DOI, contato, editora e autores
 m = re.search(r'(<script type="application/ld\+json">)(.*?)(</script>)', h, re.S)
-d = json.loads(m.group(2))
+# Identidade única do autor, a mesma de labcoral.org e wallacebottacin.com.br (não usar outro @id para ele)
+PESSOA = 'https://wallacebottacin.com.br/#person'
+txt = re.sub(r'https://(?:labcoral\.org/#(?:wallace)|wallacebottacin\.github\.io/dcn-farmacia/#autor)', PESSOA, m.group(2))
+d = json.loads(txt)
 app = next(n for n in d['@graph'] if 'SoftwareApplication' in (n['@type'] if isinstance(n['@type'], list) else [n['@type']]))
+for papel in ('author', 'creator'):
+    v = app.get(papel)
+    for a in (v if isinstance(v, list) else [v] if v else []):
+        if 'Wallace' in a.get('name', ''):
+            a.update({'@id': PESSOA, 'url': 'https://wallacebottacin.com.br/'})
 ids = [{'@type': 'PropertyValue', 'propertyID': 'DOI', 'value': p['doi']}]
 if p['inpi']:
     ids.append({'@type': 'PropertyValue', 'propertyID': 'Registro de Programa de Computador no INPI', 'value': p['inpi']})
@@ -70,19 +78,25 @@ app['countryOfOrigin'] = 'BR'
 app['audience'] = app.get('audience') or {'@type': 'Audience', 'audienceType': 'Farmacêuticos, estudantes e docentes da área da saúde'}
 app['publisher'] = {'@id': 'https://labcoral.org/#org'}
 app['provider'] = {'@id': 'https://labcoral.org/#org'}
-app['maintainer'] = {'@id': 'https://labcoral.org/#wallace'}
+app['maintainer'] = {'@id': PESSOA}
 app['additionalProperty'] = [{'@type': 'PropertyValue', 'name': 'Nível de maturidade tecnológica (TRL)', 'value': 'TRL 9: em produção e aberto ao público'}]
 app['termsOfService'] = base + 'termos/'
-grafo = [n for n in d['@graph'] if n.get('@id') not in ('https://labcoral.org/#org', 'https://labcoral.org/#wallace')]
+grafo = [n for n in d['@graph'] if n.get('@id') not in ('https://labcoral.org/#org', PESSOA) and not (n.get('@type') == 'Person' and 'Wallace' in n.get('name', ''))]
 grafo += [
     {'@type': 'ResearchOrganization', '@id': 'https://labcoral.org/#org', 'name': 'Lab Coral · Laboratório de Saúde Digital e IA Aplicada à Clínica',
      'url': 'https://labcoral.org/', 'logo': base + 'assets/img/labcoral.svg', 'email': EMAIL,
      'parentOrganization': {'@type': 'CollegeOrUniversity', 'name': 'Universidade Federal de Pernambuco', 'url': 'https://www.ufpe.br/'},
      'contactPoint': {'@type': 'ContactPoint', 'contactType': 'parcerias, colaborações e relato de problemas', 'email': EMAIL, 'availableLanguage': ['pt-BR', 'en']}},
-    {'@type': 'Person', '@id': 'https://labcoral.org/#wallace', 'name': 'Wallace Entringer Bottacin', 'honorificPrefix': 'Prof. Dr.', 'email': EMAIL,
-     'jobTitle': 'Professor', 'affiliation': {'@id': 'https://labcoral.org/#org'}, 'url': 'https://labcoral.org/'},
+    {'@type': 'Person', '@id': PESSOA, 'name': 'Wallace Entringer Bottacin', 'honorificPrefix': 'Prof. Dr.', 'email': EMAIL,
+     'jobTitle': 'Professor', 'affiliation': {'@id': 'https://labcoral.org/#org'}, 'url': 'https://wallacebottacin.com.br/', 'sameAs': ['https://github.com/wallacebottacin']},
 ]
 d['@graph'] = grafo
 h = h[:m.start()] + m.group(1) + json.dumps(d, ensure_ascii=False) + m.group(3) + h[m.end():]
 open(arq, 'w', encoding='utf-8').write(h)
+# 404.html que repete a página inicial leva os mesmos dados estruturados
+a404 = os.path.join(pasta, '404.html')
+if os.path.exists(a404):
+    q = open(a404, encoding='utf-8').read()
+    q = re.sub(r'(<script type="application/ld\+json">).*?(</script>)', lambda x: x.group(1) + json.dumps(d, ensure_ascii=False) + x.group(2), q, count=1, flags=re.S)
+    open(a404, 'w', encoding='utf-8').write(q)
 print('ok', k)

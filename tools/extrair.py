@@ -20,7 +20,7 @@ SOS = r"""async () => {
     out.subs.push({ n: s.n, l: s.l, a: s.a, reg: b.reg, alt: b.alt ? b.alt.tipo : null, estado: b.estado, cond: b.ad ? b.ad.cond : '', ad: b.ad ? b.ad.l + ', adendo ' + b.ad.ad : '', aviso: R.avisos.filter(a => a.l === s.l && a.s.some(k => s.k.includes(k))).map(a => a.t), motivo: b.motivo, cont: c, marcas: [...new Set(ps.filter(p => p.c !== 'Genérico').map(p => p.p))].slice(0, 60), np: ps.length });
   });
   return out; }"""
-GP = r"""() => ({ d: GP_DADOS, g: GP_GAB })"""
+GP = r"""() => ({ d: GP_DADOS, g: GP_GAB, total: GP_MOTOR.total(GP_DADOS) })"""
 
 def main():
     out = {}
