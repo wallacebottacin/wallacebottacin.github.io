@@ -332,11 +332,11 @@ def dcn():
            corpo, q, ['BRASIL. Conselho Nacional de Educação. Câmara de Educação Superior. Resolução nº 6, de 19 de outubro de 2017 (Diretrizes Curriculares Nacionais do Curso de Farmácia)', 'BRASIL. Conselho Nacional de Educação. Câmara de Educação Superior. Resolução nº 7, de 18 de dezembro de 2018 (extensão)', '<a href="../guia/">Guia da DCN de Farmácia</a>, com os artigos comentados'], ('../', 'Abrir o PPC modelo no DCN Farmácia'))
 
 # ---------------------------------------------------------------- Tente Algo Novo
-TEMAS = [('Pessoas e vínculos', '0 14 15 20 21 26 35 36 44 45 48 49 52 61 65 90 98 100 105 110 113 119 125 127 152 155 165 167 173 177 178 211 217'),
+TEMAS = [('Pessoas e vínculos', '0 14 15 20 26 35 36 44 45 48 49 52 61 65 90 98 99 100 105 110 113 119 125 127 152 153 155 165 167 173 177 178 211 217'),
          ('Ajudar alguém ou a cidade', '5 6 7 9 10 112 170 172 184 186 212'), ('Comer e cozinhar', '1 12 17 25 28 30 38 41 42 57 63 74 80 94 115 116 121 123 131 154 156 180 187 193 197 198 214 215 220'),
-         ('Corpo, descanso e natureza', '2 3 16 18 22 37 43 46 54 59 62 64 72 76 77 79 88 92 97 111 117 128 146 175 189 208 218 222 224'),
+         ('Corpo, descanso e natureza', '2 3 16 18 22 37 43 46 54 59 62 64 72 76 77 79 88 92 97 111 117 128 146 175 181 189 208 218 222 224'),
          ('Arte, leitura, música e filmes', '8 11 13 19 23 24 29 33 34 40 47 50 53 55 60 66 68 69 82 83 89 91 101 102 103 104 106 108 118 129 132 135 137 141 142 145 150 159 164 171 179 182 183 190 195 196 207'),
-         ('Casa, trabalho e organização', '27 67 70 75 78 81 93 109 114 130 134 138 140 144 147 148 157 162 201 203 205 209'),
+         ('Casa, trabalho e organização', '27 67 70 75 78 81 93 109 114 130 134 138 140 144 147 148 157 162 191 201 203 205 209'),
          ('Diversão e lazer', '32 51 58 73 84 85 86 87 95 136 143 166 174 185 194 202 213 216 221 223')]
 def tan():
     A = D['tan']; usados = set(); corpo = ''; idx = []
