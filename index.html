@@ -88,16 +88,27 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 
   <h2>Quadro-resumo</h2>
-  <div class="tab-w"><table>
+  <div class="tab-w" tabindex="0" role="region" aria-label="Quadro-resumo das soluções"><table>
     <thead><tr><th>Solução</th><th>Tipo de produção técnica</th><th>Registro no INPI</th><th>TRL</th><th>Versão</th><th>DOI</th><th>Acesso</th></tr></thead>
     <tbody>
-      <tr><td><a href="#gerador">Gerador de Pacientes</a></td><td>Software (programa de computador) educacional</td><td class="mono">BR512022003359-3</td><td>9</td><td><span data-p="gp.versao">3.2.2</span></td><td class="mono"><a href="https://doi.org/10.5281/zenodo.25461202" target="_blank" rel="noopener">10.5281/zenodo.25461202</a></td><td>Público e gratuito</td></tr>
-      <tr><td><a href="#sos344">SOS344</a></td><td>Software (programa de computador) de apoio à prática e ao ensino</td><td class="mono">BR512023000029-9</td><td>9</td><td><span data-p="sos.versao">2.1.1</span></td><td class="mono"><a href="https://doi.org/10.5281/zenodo.25461652" target="_blank" rel="noopener">10.5281/zenodo.25461652</a></td><td>Público e gratuito</td></tr>
-      <tr><td><a href="#tente-algo-novo">Tente Algo Novo</a></td><td>Software (aplicativo web e Android) de apoio ao cuidado</td><td class="mono">BR512025001690-5</td><td>9</td><td><span data-p="tan.versao">1.1.1</span></td><td class="mono"><a href="https://doi.org/10.5281/zenodo.25461041" target="_blank" rel="noopener">10.5281/zenodo.25461041</a></td><td>Público e gratuito</td></tr>
-      <tr><td><a href="#dcn-farmacia">DCN Farmácia</a></td><td>Software (programa de computador) de apoio à gestão acadêmica</td><td>Pedido em preparação</td><td>9</td><td><span data-p="dcn.versao">1.1.1</span></td><td class="mono"><a href="https://doi.org/10.5281/zenodo.25452062" target="_blank" rel="noopener">10.5281/zenodo.25452062</a></td><td>Público e gratuito</td></tr>
+      <tr><td><a href="#gerador">Gerador de Pacientes</a></td><td>Software (programa de computador) educacional</td><td class="mono">BR512022003359-3</td><td>9</td><td><span data-p="gp.versao">3.3.0</span></td><td class="mono"><a href="https://doi.org/10.5281/zenodo.25461202" target="_blank" rel="noopener">10.5281/zenodo.25461202</a></td><td>Público e gratuito</td></tr>
+      <tr><td><a href="#sos344">SOS344</a></td><td>Software (programa de computador) de apoio à prática e ao ensino</td><td class="mono">BR512023000029-9</td><td>9</td><td><span data-p="sos.versao">2.2.0</span></td><td class="mono"><a href="https://doi.org/10.5281/zenodo.25461652" target="_blank" rel="noopener">10.5281/zenodo.25461652</a></td><td>Público e gratuito</td></tr>
+      <tr><td><a href="#tente-algo-novo">Tente Algo Novo</a></td><td>Software (aplicativo web e Android) de apoio ao cuidado</td><td class="mono">BR512025001690-5</td><td>9</td><td><span data-p="tan.versao">1.2.0</span></td><td class="mono"><a href="https://doi.org/10.5281/zenodo.25461041" target="_blank" rel="noopener">10.5281/zenodo.25461041</a></td><td>Público e gratuito</td></tr>
+      <tr><td><a href="#dcn-farmacia">DCN Farmácia</a></td><td>Software (programa de computador) de apoio à gestão acadêmica</td><td>Pedido em preparação</td><td>9</td><td><span data-p="dcn.versao">1.2.0</span></td><td class="mono"><a href="https://doi.org/10.5281/zenodo.25452062" target="_blank" rel="noopener">10.5281/zenodo.25452062</a></td><td>Público e gratuito</td></tr>
     </tbody>
   </table></div>
   <p class="nota">TRL (<i>Technology Readiness Level</i>, nível de maturidade tecnológica) segue a escala de 1 a 9 da norma ABNT NBR ISO 16290. O nível 9 indica sistema real comprovado em ambiente operacional: as quatro soluções estão em produção, abertas ao público. Os números de processo podem ser conferidos na <a href="https://busca.inpi.gov.br/pePI/" target="_blank" rel="noopener">base de programas de computador do INPI</a>, e cada versão tem DOI próprio no Zenodo.</p>
+
+  <h2 id="qual">Qual ferramenta usar</h2>
+  <div class="tab-w" tabindex="0" role="region" aria-label="Qual ferramenta usar"><table>
+    <thead><tr><th>Se você precisa de...</th><th>Use</th><th>Vá direto para</th></tr></thead>
+    <tbody>
+      <tr><td>Saber que receita um medicamento controlado exige, por quanto tempo vale e quanto pode ser dispensado</td><td>SOS344</td><td><a href="https://wallacebottacin.github.io/sos344/receituarios/">Tipos de receita por lista</a>, <a href="https://wallacebottacin.github.io/sos344/medicamentos/">medicamentos de A a Z</a>, <a href="https://wallacebottacin.github.io/sos344/receita-eletronica-sncr/">receita eletrônica e SNCR</a></td></tr>
+      <tr><td>Casos clínicos para aula, prova, estágio ou estudo de farmácia clínica</td><td>Gerador de Pacientes</td><td><a href="https://wallacebottacin.github.io/gerador-de-pacientes/casos-clinicos/">Casos resolvidos</a>, <a href="https://wallacebottacin.github.io/gerador-de-pacientes/problemas-da-farmacoterapia/">problemas da farmacoterapia</a></td></tr>
+      <tr><td>Montar ou revisar a matriz curricular e o projeto pedagógico de Farmácia</td><td>DCN Farmácia</td><td><a href="https://wallacebottacin.github.io/dcn-farmacia/guia/">Guia da diretriz</a>, <a href="https://wallacebottacin.github.io/dcn-farmacia/matriz-modelo/">matriz modelo</a></td></tr>
+      <tr><td>Ideias de atividades simples para sair da rotina ou para sugerir a quem você acompanha</td><td>Tente Algo Novo</td><td><a href="https://wallacebottacin.github.io/tente-algo-novo/atividades/">Lista por tema</a></td></tr>
+    </tbody>
+  </table></div>
 
   <h2>Soluções</h2>
   <div class="prods">
@@ -110,7 +121,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <dt>Público</dt><dd>Estudantes e docentes de cursos de Farmácia e residências</dd>
         <dt>Registro no INPI</dt><dd><span class="mono">BR512022003359-3</span> · criação em 10/01/2022, publicação em 20/01/2022</dd>
         <dt>Titulares e autores</dt><dd>Wallace Entringer Bottacin e Wadham Entringer Bottacin</dd>
-        <dt>Maturidade</dt><dd>TRL 9 · versão <span data-p="gp.versao">3.2.2</span>, em produção</dd>
+        <dt>Maturidade</dt><dd>TRL 9 · versão <span data-p="gp.versao">3.3.0</span>, em produção</dd>
         <dt>Licença</dt><dd>Código GPL-3.0 com termo de atribuição; conteúdo dos casos CC BY 4.0</dd>
       </dl>
       <div class="acoes"><a href="https://wallacebottacin.github.io/gerador-de-pacientes/">Abrir a solução</a><a href="https://github.com/wallacebottacin/gerador-de-pacientes" target="_blank" rel="noopener">Código-fonte</a><a href="https://doi.org/10.5281/zenodo.25461202" target="_blank" rel="noopener">Zenodo</a></div>
@@ -125,7 +136,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <dt>Público</dt><dd>Farmacêuticos, estudantes e equipes de farmácia</dd>
         <dt>Registro no INPI</dt><dd><span class="mono">BR512023000029-9</span> · criação em 01/01/2022, publicação em 04/02/2022</dd>
         <dt>Titular e autores</dt><dd>Titular: Wallace Entringer Bottacin. Autores: Wallace Entringer Bottacin, Wadham Entringer Bottacin, Thaís Teles de Souza e Walleri Christini Torelli Reis</dd>
-        <dt>Maturidade</dt><dd>TRL 9 · versão <span data-p="sos.versao">2.1.1</span>, em produção, com regras conferidas no texto consolidado da Anvisa</dd>
+        <dt>Maturidade</dt><dd>TRL 9 · versão <span data-p="sos.versao">2.2.0</span>, em produção, com regras conferidas no texto consolidado da Anvisa</dd>
         <dt>Licença</dt><dd>GPL-3.0 com termo de atribuição</dd>
       </dl>
       <div class="acoes"><a href="https://wallacebottacin.github.io/sos344/">Abrir a solução</a><a href="https://github.com/wallacebottacin/sos344" target="_blank" rel="noopener">Código-fonte</a><a href="https://doi.org/10.5281/zenodo.25461652" target="_blank" rel="noopener">Zenodo</a></div>
@@ -140,7 +151,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <dt>Público</dt><dd>Pacientes, farmacêuticos e população em geral</dd>
         <dt>Registro no INPI</dt><dd><span class="mono">BR512025001690-5</span> · criação em 13/06/2023, publicação em 09/07/2024</dd>
         <dt>Titular e autores</dt><dd>Titular: Wallace Entringer Bottacin. Autores: Wallace Entringer Bottacin, Wadham Entringer Bottacin, Walleri Christini Torelli Reis, Thaís Teles de Souza e Ana Carolina Melchiors</dd>
-        <dt>Maturidade</dt><dd>TRL 9 · versão <span data-p="tan.versao">1.1.1</span>, em produção (web e Android)</dd>
+        <dt>Maturidade</dt><dd>TRL 9 · versão <span data-p="tan.versao">1.2.0</span>, em produção (web e Android)</dd>
         <dt>Licença</dt><dd>GPL-3.0 com termo de atribuição</dd>
       </dl>
       <div class="acoes"><a href="https://wallacebottacin.github.io/tente-algo-novo/">Abrir a solução</a><a href="https://github.com/wallacebottacin/tente-algo-novo" target="_blank" rel="noopener">Código-fonte</a><a href="https://doi.org/10.5281/zenodo.25461041" target="_blank" rel="noopener">Zenodo</a></div>
@@ -155,7 +166,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <dt>Público</dt><dd>Núcleos docentes estruturantes, coordenações e docentes</dd>
         <dt>Registro no INPI</dt><dd>Pedido em preparação; autoria documentada pelo depósito no Zenodo</dd>
         <dt>Autor</dt><dd>Wallace Entringer Bottacin</dd>
-        <dt>Maturidade</dt><dd>TRL 9 · versão <span data-p="dcn.versao">1.1.1</span>, em produção</dd>
+        <dt>Maturidade</dt><dd>TRL 9 · versão <span data-p="dcn.versao">1.2.0</span>, em produção</dd>
         <dt>Licença</dt><dd>GPL-3.0 com termo de atribuição</dd>
       </dl>
       <div class="acoes"><a href="https://wallacebottacin.github.io/dcn-farmacia/">Abrir a solução</a><a href="https://github.com/wallacebottacin/dcn-farmacia" target="_blank" rel="noopener">Código-fonte</a><a href="https://doi.org/10.5281/zenodo.25452062" target="_blank" rel="noopener">Zenodo</a></div>

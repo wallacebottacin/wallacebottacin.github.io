@@ -15,3 +15,12 @@ A pasta `tools/` guarda o padrão comum dos produtos (rodapé, páginas legais, 
 Rotina a cada nova versão de qualquer produto:
 1. Atualize a versão em `tools/padrao.py` e rode `python3 tools/padrao.py <pasta do produto> <chave>`.
 2. Rode `python3 tools/portfolio.py .` neste repositório e publique o portfólio junto com o produto.
+
+## Rotina de atualização das páginas de leitura
+
+As páginas de leitura e o "Em resumo" de cada produto saem dos dados dos próprios aplicativos. Depois de mudar regras, listas, casos ou atividades:
+
+1. `python3 tools/extrair.py .` lê os aplicativos e grava `tools/extraido.json`.
+2. Atualize a data em `tools/conteudo.py` e `tools/seo.py`, e a versão em `tools/padrao.py`.
+3. `python3 tools/padrao.py <pasta> <chave>`, `python3 tools/conteudo.py`, `python3 tools/seo.py <pasta> <chave>`.
+4. Rode os testes, publique e termine com `python3 tools/portfolio.py port`.

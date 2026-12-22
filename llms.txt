@@ -1,0 +1,10 @@
+# Portfólio de soluções tecnológicas · Prof. Dr. Wallace Entringer Bottacin
+
+> Quatro programas de computador gratuitos, em português, criados pelo Prof. Dr. Wallace Entringer Bottacin (Universidade Federal de Pernambuco, Lab Coral) e colaboradores.
+
+- [SOS344](https://wallacebottacin.github.io/sos344/): receituário exigido por medicamento controlado da Portaria SVS/MS nº 344/1998. INPI BR512023000029-9. DOI 10.5281/zenodo.25461652.
+- [Gerador de Pacientes](https://wallacebottacin.github.io/gerador-de-pacientes/): simulador de consulta farmacêutica e gerador de casos clínicos fictícios. INPI BR512022003359-3. DOI 10.5281/zenodo.25461202.
+- [DCN Farmácia](https://wallacebottacin.github.io/dcn-farmacia/): adequação do Projeto Pedagógico do Curso de Farmácia à Resolução CNE/CES nº 6/2017. DOI 10.5281/zenodo.25452062.
+- [Tente Algo Novo](https://wallacebottacin.github.io/tente-algo-novo/): 225 atividades simples de apoio à qualidade de vida. INPI BR512025001690-5. DOI 10.5281/zenodo.25461041.
+
+Site principal: https://wallacebottacin.com.br/ · Lab Coral: https://labcoral.org/ · Contato: wallace.bottacin@ufpe.br

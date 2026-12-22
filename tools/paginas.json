@@ -1,0 +1,80 @@
+{
+ "dcn": [
+  [
+   "matriz-modelo",
+   "Matriz curricular modelo do curso de Farmácia, conforme as Diretrizes Curriculares Nacionais",
+   "Matriz curricular de Farmácia de 4.000 horas em 10 períodos, conforme a Resolução CNE/CES nº 6/2017: disciplinas, eixos, estágios e extensão."
+  ]
+ ],
+ "sos": [
+  [
+   "receituarios",
+   "Tipos de receita de medicamentos controlados: cor, validade e quantidade por lista da Portaria 344/98",
+   "Qual receita cada lista da Portaria 344/98 exige: notificação A, B, B2, receita de controle especial, cor, validade, quantidade máxima e adendos."
+  ],
+  [
+   "medicamentos",
+   "Lista de medicamentos controlados no Brasil e a receita que cada um exige",
+   "Tabela com 154 substâncias controladas registradas no Brasil: lista da Portaria 344/98, receituário exigido, exceções por adendo e marcas."
+  ],
+  [
+   "receita-eletronica-sncr",
+   "Receita eletrônica de medicamentos controlados: o que muda com o SNCR e até quando",
+   "SNCR: receita de controle especial eletrônica pode ser emitida sem número até 3/3/2027 (RDC 1.046/2026). Notificações já exigem. Prazos e passo a passo."
+  ]
+ ],
+ "gp": [
+  [
+   "problemas-da-farmacoterapia",
+   "Problemas da farmacoterapia: lista com 68 tipos, exemplos e intervenções",
+   "Lista com 68 problemas da farmacoterapia em 7 grupos, com exemplo e intervenção farmacêutica para cada um. Para consulta, aula e estágio."
+  ],
+  [
+   "casos-clinicos/diabetes-hipertensao-doenca-renal",
+   "Caso clínico: Diabetes, hipertensão e doença renal crônica em agricultor de 66 anos",
+   "Caso clínico fictício com gabarito comentado: DRC, diabetes e hipertensão. 6 problemas principais da farmacoterapia, condutas e fontes."
+  ],
+  [
+   "casos-clinicos/fibrilacao-atrial-varfarina-idosa",
+   "Caso clínico: Fibrilação atrial e insuficiência cardíaca em idosa de 84 anos que usa varfarina",
+   "Caso clínico fictício com gabarito comentado: varfarina e amiodarona em idosa. 12 problemas principais da farmacoterapia, condutas e fontes."
+  ],
+  [
+   "casos-clinicos/hipotireoidismo-gestante",
+   "Caso clínico: Hipotireoidismo em gestante de 10 semanas",
+   "Caso clínico fictício com gabarito comentado: hipotireoidismo na gestação. 3 problemas principais da farmacoterapia, condutas e fontes."
+  ],
+  [
+   "casos-clinicos/epilepsia-valproato-planeja-gravidez",
+   "Caso clínico: Epilepsia tratada com ácido valproico em mulher de 27 anos que tenta engravidar",
+   "Caso clínico fictício com gabarito comentado: valproato e desejo de engravidar. 3 problemas principais da farmacoterapia, condutas e fontes."
+  ],
+  [
+   "casos-clinicos/asma-sem-controle",
+   "Caso clínico: Asma sem controle em cabeleireira de 38 anos que fuma",
+   "Caso clínico fictício com gabarito comentado: asma sem controle em fumante. 3 problemas principais da farmacoterapia, condutas e fontes."
+  ],
+  [
+   "casos-clinicos/pos-infarto-diabetes-obesidade",
+   "Caso clínico: Diabetes e obesidade depois de um infarto em motorista de 58 anos",
+   "Caso clínico fictício com gabarito comentado: diabetes e obesidade após infarto. 4 problemas principais da farmacoterapia, condutas e fontes."
+  ],
+  [
+   "casos-clinicos/dpoc-betabloqueador",
+   "Caso clínico: DPOC e hipertensão em fumante de 72 anos que usa propranolol",
+   "Caso clínico fictício com gabarito comentado: DPOC em uso de propranolol. 6 problemas principais da farmacoterapia, condutas e fontes."
+  ],
+  [
+   "casos-clinicos",
+   "Casos clínicos de farmácia clínica resolvidos, com gabarito comentado",
+   "7 casos clínicos de farmácia clínica resolvidos, com gabarito comentado e fontes: diabetes, varfarina, hipotireoidismo, epilepsia, asma, DPOC."
+  ]
+ ],
+ "tan": [
+  [
+   "atividades",
+   "225 ideias de atividades simples para sair da rotina e cuidar de si",
+   "225 ideias simples para sair da rotina e cuidar de si, separadas por tema: pessoas, natureza, arte, comida, casa e lazer. Lista gratuita."
+  ]
+ ]
+}

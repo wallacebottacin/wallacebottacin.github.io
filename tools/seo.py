@@ -4,6 +4,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from padrao import P, EMAIL
 
 pasta, k = sys.argv[1], sys.argv[2]
+HOJE = '2026-12-21'
 p = P[k]
 base = f'https://wallacebottacin.github.io/{p["repo"]}/'
 REPO_DCN = '/home/claude/work/repo/'
@@ -14,14 +15,16 @@ for f in ('googleb6163ad39634e79b.html', 'bae65fc5bf374a7bb61f4380fa80b2e7.txt')
         shutil.copy(REPO_DCN + f, os.path.join(pasta, f))
 
 # Sitemap com as páginas institucionais
-urls = [base, base + 'privacidade/', base + 'termos/']
-if os.path.exists(os.path.join(pasta, 'guia/index.html')):
-    urls.insert(1, base + 'guia/')
+urls = [base] + ([base + 'guia/'] if os.path.exists(os.path.join(pasta, 'guia/index.html')) else [])
+novas = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'paginas.json'), encoding='utf-8'))[k]
+urls += [base + x[0] + '/' for x in novas] + [base + 'privacidade/', base + 'termos/']
+legais = ('privacidade/', 'termos/')
 img = base + 'assets/img/og-image.png'
 linhas = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
 for i, u in enumerate(urls):
-    linhas.append(f'  <url><loc>{u}</loc><lastmod>2026-12-20</lastmod><changefreq>{"monthly" if i == 0 or u.endswith("guia/") else "yearly"}</changefreq><priority>{"1.0" if i == 0 else ("0.8" if u.endswith("guia/") else "0.3")}</priority>'
+    leg = u.endswith(legais)
+    linhas.append(f'  <url><loc>{u}</loc><lastmod>{HOJE}</lastmod><changefreq>{"yearly" if leg else "monthly"}</changefreq><priority>{"1.0" if i == 0 else ("0.3" if leg else "0.8")}</priority>'
                   + (f'<image:image><image:loc>{img}</image:loc></image:image>' if i == 0 else '') + '</url>')
 linhas.append('</urlset>')
 open(os.path.join(pasta, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(linhas) + '\n')
@@ -59,7 +62,7 @@ if p['inpi']:
 app['identifier'] = ids
 app['sameAs'] = sorted(set((app.get('sameAs') if isinstance(app.get('sameAs'), list) else ([app['sameAs']] if app.get('sameAs') else [])) + [f'https://doi.org/{p["doi"]}', f'https://github.com/wallacebottacin/{p["repo"]}']))
 app['softwareVersion'] = p['versao']
-app['dateModified'] = '2026-12-20'
+app['dateModified'] = HOJE
 app['image'] = img
 app['screenshot'] = img
 app['isAccessibleForFree'] = True
