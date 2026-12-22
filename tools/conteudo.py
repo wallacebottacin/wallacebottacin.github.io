@@ -368,7 +368,7 @@ RES = {
         ('Quem fez', 'Wallace Entringer Bottacin e Wadham Entringer Bottacin. Ficha de problemas da Profa. Thaís Teles de Souza (UFPB). Mantido no Lab Coral, UFPE.'),
         ('Para quem', 'Professores e estudantes de Farmácia, residentes e preceptores.'),
         ('Onde e quando', 'No navegador, em aula, no estágio ou em casa. Regras conferidas com diretrizes brasileiras de 2025 e 2026.'),
-        ('Como funciona', 'O estudante faz a anamnese, interpreta os parâmetros, decide a conduta, marca os problemas da farmacoterapia e recebe a correção. O professor monta e imprime casos em PDF.'),
+        ('Como funciona', 'O estudante faz a anamnese, interpreta os parâmetros, decide a conduta, marca os problemas da farmacoterapia e recebe a correção. O professor monta e imprime casos em PDF ou projeta o caso para a turma, com equipes, cronômetro e placar.'),
         ('Quanto custa', 'Nada. Código GPL-3.0 e casos CC BY 4.0, sem cadastro.')],
  'dcn': [('O que é', 'Uma ferramenta gratuita para montar ou revisar a matriz curricular de Farmácia e verificar se ela atende à Resolução CNE/CES nº 6/2017.'),
          ('Por que usar', 'A diretriz tem percentuais por eixo, mínimos de estágio e extensão e dezenas de competências. Conferir tudo em planilha é lento e sujeito a erro.'),
