@@ -21,6 +21,8 @@ p = [n for n in g if n.get('@type') == 'Person']
 check('autor com o @id e a url de wallacebottacin.com.br', len(p) == 1 and p[0]['@id'] == comum.PESSOA and p[0]['url'] == 'https://wallacebottacin.com.br/', p)
 apps = re.findall(r'"@id": ?"(https://wallacebottacin\.github\.io/[\w-]+/#app)"', s)
 check('os quatro programas mantêm o @id', sorted(set(apps)) == sorted(f'https://wallacebottacin.github.io/{x["repo"]}/#app' for x in P.values()), apps)
+check('links do Lab Coral abrem na mesma aba, como um site só', not re.search(r'<a [^>]*href="https://(?:gabinete\.)?labcoral\.org[^>]*target=', s))
+check('aviso de que a página é apenas o portfólio', 'Esta página é apenas o portfólio dos programas' in s and '<span class="aqui">Portfólio</span>' in s)
 for d in P.values():
     check(f'versão em dia: {d["nome"]} {d["versao"]}', d['versao'] in s)
 srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Q, directory=str(RAIZ)))

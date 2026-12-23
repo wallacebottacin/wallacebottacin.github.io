@@ -1,4 +1,20 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Página não encontrada</title>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;color:#1f2933}a{color:#0f5c4c}a{padding-block:4px}</style></head>
-<body><main><h1>Página não encontrada</h1><p>Veja as soluções no <a href="https://wallacebottacin.github.io/">portfólio</a>, ou visite o <a href="https://wallacebottacin.com.br/">site principal</a> e o <a href="https://labcoral.org/" target="_blank" rel="noopener">Lab Coral</a>.</p></main></body></html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Página não encontrada · Portfólio</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/portfolio.css"></head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<!-- cabeçalho:inicio · igual ao do labcoral.org (build.js); os links abrem na mesma aba, como um site só -->
+<header class="hd">
+  <a class="brand" href="https://labcoral.org/" aria-label="Lab Coral de Saúde Digital, página inicial"><img class="mark" src="/labcoral.svg" alt="" width="34" height="28"><span class="wm">Lab Coral</span><span class="sub"><i>de</i>Saúde Digital</span></a>
+  <nav class="nav" id="nav" aria-label="Menu do Lab Coral"><ul><li><a href="https://labcoral.org/sobre/">Sobre</a></li><li><a href="https://labcoral.org/pesquisa/">Pesquisa</a></li><li><a href="https://labcoral.org/inovacao/" aria-current="true">Inovação</a></li><li><a href="https://labcoral.org/ensino/">Ensino</a></li><li><a href="https://gabinete.labcoral.org/labcoral/equipe">Equipe</a></li><li><a href="https://labcoral.org/participe/">Participe</a></li><li><a href="https://labcoral.org/contato/">Contato</a></li></ul></nav>
+  <span class="aqui">Portfólio</span>
+  <button class="burger" type="button" aria-controls="nav" aria-expanded="false"><span></span><span></span><span class="vh">Menu</span></button>
+</header>
+<!-- cabeçalho:fim -->
+<main id="main"><section class="ph"><h1>Página não encontrada</h1><p class="lead">Veja as soluções no <a href="https://wallacebottacin.github.io/">portfólio</a>, ou visite o <a href="https://wallacebottacin.com.br/">site principal</a> e o <a href="https://labcoral.org/">Lab Coral</a>.</p></section></main>
+<script>
+(function(){var b=document.querySelector('.burger'),n=document.getElementById('nav');
+b.addEventListener('click',function(){b.setAttribute('aria-expanded',n.classList.toggle('open'))});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded',false);b.focus()}})})();
+</script>
+</body></html>
